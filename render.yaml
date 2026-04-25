@@ -1,0 +1,69 @@
+databases:
+  # 1. Managed PostgreSQL Database
+  - name: apishield-db
+    databaseName: apishield
+    user: admin
+
+services:
+  # 2. Managed Redis
+  - type: redis
+    name: apishield-redis
+    plan: free
+
+  # 3. FastAPI Backend
+  - type: web
+    name: apishield-backend
+    env: python
+    region: ohio
+    plan: free
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: apishield-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: apishield-redis
+          property: connectionString
+
+  # 4. Celery Worker (Background Thread)
+  - type: worker
+    name: apishield-worker
+    env: python
+    region: ohio
+    plan: free
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "cd backend && celery -A app.worker.celery_app worker --loglevel=info"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: apishield-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: apishield-redis
+          property: connectionString
+
+  # 5. React Frontend / Static Site
+  - type: web
+    name: apishield-dashboard
+    env: static
+    region: ohio
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build"
+    publishPath: "frontend/dist"
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: apishield-backend
+          property: url
+      - key: VITE_WS_URL
+        fromService:
+          type: web
+          name: apishield-backend
+          property: url
