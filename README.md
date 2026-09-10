@@ -1,72 +1,261 @@
-# 🛡️ API Shield: Intelligent API Abuse Prevention System  
+<div align="center">
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
-![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+# 🛡️ API Sentinel
 
-API Shield is an autonomous, real-time API abuse prevention system. Powered by a dual-agent architecture, it uses FastAPI, Celery, Redis, and ML to instantly identify and mitigate malicious traffic streams. Includes a live React WebSocket dashboard to monitor global threat metrics safely.
+**Autonomous API abuse prevention powered by a dual-agent architecture.**
+
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)](https://docs.celeryq.dev/)
+
+---
+
+*A real-time API abuse prevention system that uses ML-assisted anomaly detection,*
+*async Celery workers, and a live React dashboard to identify and mitigate threats automatically.*
+
+</div>
+
+<br/>
+
+## 🎯 The Problem
+
+APIs are constant targets — brute-force attacks, credential stuffing, rate-limit evasion, and automated scraping. **Traditional rate limiters use static thresholds** that sophisticated attackers easily bypass. Manual threat response is too slow for automated attacks, and there's no visibility into live attack patterns.
+
+## 💡 The Solution
+
+API Sentinel deploys **two cooperating agents**:
+
+| Agent | Role |
+|:------|:-----|
+| **🔭 Watchtower** | Analyzes incoming traffic, identifies rate-limit breaches, detects suspicious patterns via ML-assisted anomaly detection |
+| **🛡️ ShieldCore** | Triggers automated defenses — IP bans, token revocation, tarpitting — when Watchtower flags anomalies |
+
+Backed by Celery workers for async ML processing, Redis for real-time state, and PostgreSQL for persistence. A React dashboard streams live metrics via WebSocket.
+
+---
 
 ## ✨ Key Features
 
-- **⚡ Real-Time Threat Detection**: Processes live API request traffic with sub-millisecond latencies.
-- **🤖 Dual-Agent Architecture**:
-  - **Watchtower (Detection Component):** Analyzes incoming traffic streams, identifies rate-limit breaches, and spots suspicious patterns via ML-assisted anomaly detection.
-  - **ShieldCore (Defense Component):** Instantly triggers and enforces automated defensive actions (e.g., temporary IP bans, token revocation, tarpitting) the moment Watchtower flags an anomaly.
-- **📊 Real-Time Operations Dashboard**: A React-based, fully responsive dashboard that connects via secure WebSockets to stream live global API threat metrics, active bans, and traffic trends.
-- **⚙️ Asynchronous Event Processing**: Uses Celery and Redis to decouple heavy ML processing and mitigations from the main API gateway, ensuring high performance.
-- **☁️ Cloud-Native Deployment**: Shipped with Docker Compose for local environments and a `render.yaml` Blueprint for 1-click cloud deployment on Render.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## 🏗️ System Architecture
+### 🔍 Detection & Defense
+- **Real-time threat detection** with low latency
+- **Dual-agent architecture** (Watchtower + ShieldCore)
+- **ML-assisted anomaly detection** via scikit-learn
+- **Automated defense** — IP bans, token revocation, tarpitting
 
-1. **Frontend (React Dashboard):** Built dynamically with Chart.js to monitor active blocks, live traffic rate, and the overall system security score.
-2. **Backend (Python / FastAPI):** Serves as an orchestrator and WebSocket host to pipe real-time intelligence into the frontend. 
-3. **Background Workers (Celery):** Offloads heavy pattern-matching and ML evaluation rules.
-4. **Message Broker (Redis):** Handles ultra-fast Pub/Sub capabilities, dispatching event streams between the backend, workers, and dashboard.
-5. **Cold Storage (PostgreSQL):** Persists threat logs, historical anomaly records, and API token reputation scores.
+</td>
+<td width="50%" valign="top">
 
-## 🛠️ Technology Stack
+### 📊 Monitoring & Deployment
+- **Live React dashboard** with WebSocket streaming
+- **Async event processing** — Celery + Redis pipeline
+- **Docker Compose** for local deployment
+- **Render blueprint** for one-click cloud deploy
 
-- **Frontend:** React, HTML5, CSS3, WebSockets
-- **Backend Edge:** Python, FastAPI, WebSockets
-- **Task Queue & Broker:** Celery, Redis
-- **Database:** PostgreSQL
-- **Infrastructure:** Docker, Docker Compose, Nginx
-
-## 🚀 Getting Started (Local Development)
-
-To run the full stack locally via Docker:
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/thrishith05/API-Abuse-Detection.git
-   cd API-Abuse-Detection
-   ```
-
-2. **Start the environment:**
-   Ensure you have Docker Desktop running, then spin up the environment:
-   ```bash
-   docker-compose up --build
-   ```
-
-3. **Access the services:**
-   - **Frontend Dashboard:** `http://localhost:3000`
-   - **Backend API & Swagger Docs:** `http://localhost:8000/docs`
-
-## ☁️ Cloud Deployment (Render)
-
-This project includes a `render.yaml` blueprint to natively provision the entire architecture (Postgres, Redis, Backend, Worker, Frontend) to the cloud automatically.
-
-1. Connect this GitHub repository to your [Render Dashboard](https://dashboard.render.com/).
-2. Select **"Blueprint"** and deploy using the detected `render.yaml`.
-3. Wait 3-5 minutes for all 5 asynchronous services to provision, connect, and go live!
-
-For full cloud implementation details, see [DEPLOYMENT.md](./DEPLOYMENT.md).
-
-## 🤝 Contributing
-Contributions are always welcome! Feel free to open an issue or submit a pull request if you have ideas on how to improve the ML detection rules or dashboard user interface.
+</td>
+</tr>
+</table>
 
 ---
-*Built to empower infrastructure with intelligent, scalable security.*
+
+## 🏗️ Architecture
+
+```mermaid
+graph TB
+    subgraph Client["🖥️ Dashboard — React"]
+        Dashboard[Real-Time Threat Dashboard]
+        WS_Client[WebSocket Client]
+    end
+
+    subgraph Gateway["🌐 API Gateway"]
+        Nginx[Nginx Reverse Proxy]
+    end
+
+    subgraph Backend["⚙️ Backend — FastAPI"]
+        Main[FastAPI App]
+        Routers[API Routers]
+        Services[Business Logic]
+        Models[SQLAlchemy Models]
+    end
+
+    subgraph Workers["🔧 Async Workers"]
+        Celery[Celery Worker]
+        Watchtower[🔭 Watchtower Agent]
+        ShieldCore[🛡️ ShieldCore Agent]
+    end
+
+    subgraph Infra["💾 Infrastructure"]
+        Redis[(Redis)]
+        Postgres[(PostgreSQL)]
+    end
+
+    Dashboard --> WS_Client
+    WS_Client --> Nginx
+    Nginx --> Main
+    Main --> Routers
+    Routers --> Services
+    Services --> Models
+    Models --> Postgres
+    Main --> Redis
+    Main --> Celery
+    Celery --> Watchtower
+    Celery --> ShieldCore
+    Watchtower --> Redis
+    ShieldCore --> Redis
+    ShieldCore --> Postgres
+```
+
+## 🔄 Threat Detection Flow
+
+```mermaid
+sequenceDiagram
+    participant C as 🌐 API Client
+    participant N as 📡 Nginx
+    participant F as ⚙️ FastAPI
+    participant R as 🔴 Redis
+    participant W as 🔧 Celery Worker
+    participant DB as 💾 PostgreSQL
+    participant D as 🖥️ Dashboard
+
+    C->>N: API Request
+    N->>F: Forward Request
+    F->>R: Log Request Metadata
+    F->>W: Queue Analysis Task
+
+    W->>W: 🔭 Watchtower Analyzes Traffic
+    alt ⚠️ Threat Detected
+        W->>R: Flag IP / Token
+        W->>W: 🛡️ ShieldCore Activates
+        W->>DB: Store Ban Record
+        W->>R: Publish Threat Event
+    end
+
+    R-->>F: Stream Updates
+    F-->>D: WebSocket Push (Live Metrics)
+    D->>D: Update Dashboard
+```
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology | Purpose |
+|:------|:-----------|:--------|
+| **Frontend** | React, WebSocket | Real-time threat dashboard |
+| **Backend** | FastAPI, Uvicorn | Async API server |
+| **Task Queue** | Celery | Async ML processing |
+| **Cache/Broker** | Redis | Real-time state + message broker |
+| **Database** | PostgreSQL, SQLAlchemy, Alembic | Persistence + migrations |
+| **ML** | scikit-learn, pandas, NumPy | Anomaly detection |
+| **Auth** | python-jose (JWT), passlib | Authentication |
+| **Deploy** | Docker, Docker Compose, Nginx, Render | Container orchestration |
+
+---
+
+## 📂 Project Structure
+
+```
+API-Sentinel/
+├── backend/
+│   ├── app/
+│   │   ├── main.py                # FastAPI entry point
+│   │   ├── worker.py              # Celery worker (Watchtower + ShieldCore)
+│   │   ├── config.py              # Configuration
+│   │   ├── database.py            # SQLAlchemy connection
+│   │   ├── models/                # Database models
+│   │   ├── routers/               # API route handlers
+│   │   ├── services/              # Business logic
+│   │   └── utils/                 # Utilities
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── test_traffic.py            # Traffic simulation tests
+├── frontend/                      # React dashboard
+├── nginx/                         # Nginx config
+├── docker-compose.yml             # Full stack orchestration
+├── render.yaml                    # Render cloud blueprint
+├── test_cloudflare_edge.sh
+└── test_db.py
+```
+
+---
+
+## ⚡ Quick Start
+
+### Option 1: Docker (Recommended)
+
+```bash
+git clone https://github.com/koushiksoma5/API-Sentinel.git
+cd API-Sentinel
+
+# Create .env file (see below)
+docker-compose up --build
+```
+
+### Option 2: Manual Setup
+
+```bash
+# Backend
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+
+# Celery Worker (separate terminal)
+cd backend
+celery -A app.worker worker --loglevel=info
+
+# Frontend (separate terminal)
+cd frontend
+npm install && npm start
+```
+
+### Environment Variables
+
+```env
+# Database
+POSTGRES_USER=your_db_user
+POSTGRES_PASSWORD=your_db_password
+POSTGRES_DB=api_sentinel
+
+# Redis
+REDIS_URL=redis://localhost:6379
+
+# JWT
+SECRET_KEY=your_jwt_secret
+
+# App
+DATABASE_URL=postgresql://user:password@localhost:5432/api_sentinel
+```
+
+### Deployment
+
+| Platform | Config | Command |
+|:---------|:-------|:--------|
+| **Docker** | `docker-compose.yml` | `docker-compose up --build` |
+| **Render** | `render.yaml` | Push to GitHub → auto-deploy |
+
+---
+
+## 📝 Limitations & Future Work
+
+| Current Limitations | Planned Improvements |
+|:-------------------|:--------------------|
+| ML uses basic anomaly detection (not trained on real attack data) | Train on real API abuse datasets |
+| Dashboard is read-only (no manual ban/unban) | Add manual override controls |
+| No alerting (email/webhook) | Implement webhook/email alerts |
+| Single-node architecture | Horizontal scaling with Redis Cluster |
+| — | Geographic IP analysis |
+| — | API key-based auth for monitored services |
+
+---
+
+<div align="center">
+
+**Built with ❤️ by [Koushik Soma](https://github.com/koushiksoma5)**
+
+</div>
